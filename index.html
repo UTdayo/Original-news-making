@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="window">
+
+  <!-- タイトルバー -->
+  <div class="titlebar">
+
+    <div class="left-area">
+
+      <div class="dots">
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+
+      <div class="logo">
+        オリジナルニュースメーカー
+      </div>
+
+    </div>
+
+    <div class="top-buttons">
+
+      <button
+        class="create-btn"
+        onclick="openModal()"
+      >
+        ＋ ニュース作成
+      </button>
+
+      <button
+        class="create-btn"
+        onclick="openAdModal()"
+      >
+        📢 広告作成
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- 速報 -->
+  <div class="ticker">
+
+    <div
+      class="ticker-text"
+      id="tickerText"
+    ></div>
+
+  </div>
+
+  <!-- カテゴリ -->
+  <div class="tabs">
+
+    <button onclick="filterCategory('all')">
+      総合
+    </button>
+
+    <button onclick="filterCategory('国内')">
+      国内
+    </button>
+
+    <button onclick="filterCategory('科学')">
+      科学
+    </button>
+
+    <button onclick="filterCategory('宇宙')">
+      宇宙
+    </button>
+
+    <button onclick="filterCategory('エンタメ')">
+      エンタメ
+    </button>
+
+    <button onclick="filterCategory('謎')">
+      謎
+    </button>
+
+  </div>
+
+  <!-- 検索 -->
+  <div class="search-area">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="ニュース検索..."
+      onkeyup="searchNews()"
+    >
+
+  </div>
+
+  <div class="main-layout">
+
+    <!-- 左 -->
+    <div class="left-content">
+
+      <!-- トップ -->
+      <div class="hero-news">
+
+        <img
+          id="heroImage"
+          src="https://picsum.photos/1200/500?random=1"
+        >
+
+        <div class="hero-overlay">
+
+          <div class="hero-badge">
+            BREAKING NEWS
+          </div>
+
+          <h1 id="heroTitle">
+            巨大ペンギン、大阪駅前を歩く
+          </h1>
+
+        </div>
+
+      </div>
+
+      <!-- ニュース -->
+      <div
+        class="news-list"
+        id="newsList"
+      ></div>
+
+    </div>
+
+    <!-- 右 -->
+    <div class="sidebar">
+
+      <!-- 天気 -->
+      <div class="weather-box">
+
+        <h3>
+          ☀️ 天気
+        </h3>
+
+        <div class="weather-city">
+          大阪
+        </div>
+
+        <div class="weather-temp">
+          24℃
+        </div>
+
+      </div>
+
+      <!-- 急上昇 -->
+      <div class="ranking">
+
+        <h3>
+          📈 急上昇ワード
+        </h3>
+
+        <ol id="trendList"></ol>
+
+      </div>
+
+      <!-- 広告 -->
+      <div
+        class="ads-area"
+        id="adsArea"
+      >
+
+        <div class="ad-box">
+
+          <div class="ad-label">
+            広告
+          </div>
+
+          <img
+            src="https://picsum.photos/400/200?random=88"
+          >
+
+          <div class="ad-content">
+
+            <h4>
+              月面ラーメンEX
+            </h4>
+
+            <p>
+              宇宙飛行士も絶賛した新感覚ラーメン。
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ニュース作成 -->
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <h2>
+      ニュース作成
+    </h2>
+
+    <input
+      type="text"
+      id="titleInput"
+      placeholder="ニュースタイトル"
+    >
+
+    <textarea
+      id="detailInput"
+      placeholder="ニュース内容"
+    ></textarea>
+
+    <input
+      type="text"
+      id="imageInput"
+      placeholder="画像URL"
+    >
+
+    <div class="modal-buttons">
+
+      <button onclick="addNews()">
+        追加
+      </button>
+
+      <button
+        class="close-btn"
+        onclick="closeModal()"
+      >
+        閉じる
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 広告作成 -->
+<div class="modal" id="adModal">
+
+  <div class="modal-box">
+
+    <h2>
+      広告作成
+    </h2>
+
+    <input
+      type="text"
+      id="adTitle"
+      placeholder="広告タイトル"
+    >
+
+    <textarea
+      id="adText"
+      placeholder="広告内容"
+    ></textarea>
+
+    <input
+      type="text"
+      id="adImage"
+      placeholder="画像URL"
+    >
+
+    <div class="modal-buttons">
+
+      <button onclick="addAd()">
+        広告追加
+      </button>
+
+      <button
+        class="close-btn"
+        onclick="closeAdModal()"
+      >
+        閉じる
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 記事詳細 -->
+<div
+  class="article-page"
+  id="articlePage"
+>
+
+  <button
+    class="back-btn"
+    onclick="closeArticle()"
+  >
+    ← 戻る
+  </button>
+
+  <img
+    id="articleImage"
+    class="article-image"
+  >
+
+  <h1 id="articleTitle"></h1>
+
+  <div class="article-meta">
+    記者：ChatGPT新聞社　
+    2026/05/21 18:42
+  </div>
+
+  <p
+    id="articleDetail"
+    class="article-detail"
+  ></p>
+
+  <!-- コメント -->
+  <div class="comments">
+
+    <h3>
+      💬 コメント
+    </h3>
+
+    <div id="commentList"></div>
+
+    <div class="comment-input-area">
+
+      <input
+        type="text"
+        id="commentInput"
+        placeholder="コメントを書く..."
+      >
+
+      <button onclick="addComment()">
+        送信
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
